@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pumpkin Suite Companion 0.1.0</title>
+<meta name="description" content="Fabric mod for Minecraft 26.4: four hotkeys and a small HUD for the Pumpkin Suite server.">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-TbP3eDhxvOEtjsrvZfe1F08ZFudT7d88j31/NHhhTy0='; script-src 'sha256-AGyhQLdv7JjmHokd3vrYv2WtbUEXwRUOppV7lXuKmOc='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bone:#E6DFD0; --ash:#B8AF9F; --soot:#120F0C; --hairline:#3A332B; --track:#1E1A16;
+  --gold:#C8A55A; --gold-bright:#F2D58A; --ember:#E86A48;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --t-xs:0.8125rem; --t-s:0.9375rem; --t-m:1.0625rem; --t-l:1.375rem; --t-xl:2.5rem;
+  --track-caps:0.16em;
+}
+*{box-sizing:border-box;border-radius:0}
+html{background:var(--soot);color:var(--bone);font-family:var(--serif);font-size:100%;line-height:1.6;font-variant-numeric:tabular-nums lining-nums;-webkit-text-size-adjust:100%}
+body{margin:0;padding:var(--s8) var(--s4) var(--s16)}
+::selection{background:var(--gold);color:var(--soot)}
+a{color:var(--gold-bright);text-underline-offset:var(--s1);text-decoration-thickness:1px}
+a:hover{color:var(--bone);text-decoration-thickness:2px}
+a:active{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:var(--s1)}
+.wrap{max-width:68rem;margin:0 auto}
+.caps{font-size:var(--t-xs);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--ash)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);flex-wrap:wrap;padding-bottom:var(--s3);border-bottom:1px solid var(--hairline)}
+header a.home{color:var(--ash);text-decoration:none;display:inline-flex;align-items:center;gap:var(--s2);min-height:44px}
+header img{width:16px;height:16px;display:block}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--s12);margin-top:var(--s12);align-items:start}
+.panel{border-left:1px solid var(--gold);padding-left:var(--s6);background:linear-gradient(90deg,var(--track),transparent 12rem)}
+h1{font-weight:400;font-size:var(--t-xl);line-height:1.15;letter-spacing:0.04em;margin:0 0 var(--s3)}
+h2{font-weight:400;font-size:var(--t-xs);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--gold);margin:0 0 var(--s3)}
+p{margin:0 0 var(--s4);max-width:62ch}
+.lede{font-size:var(--t-l);line-height:1.4;color:var(--bone);max-width:34ch;margin-bottom:var(--s8)}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:var(--s3) var(--s6);background:var(--gold);color:var(--soot);font-size:var(--t-m);letter-spacing:0.02em;text-decoration:none;border:1px solid var(--gold)}
+.btn:hover{background:var(--gold-bright);color:var(--soot);border-color:var(--gold-bright)}
+.btn:active{background:var(--gold);transform:translateY(1px)}
+.btn:focus-visible{outline-color:var(--bone)}
+.meta{margin:var(--s3) 0 0;color:var(--ash);font-size:var(--t-s)}
+.wick{position:relative;height:1px;background:var(--gold);margin:var(--s6) 0 var(--s8);max-width:28rem}
+.wick::after{content:"";position:absolute;right:0;top:-1px;width:var(--s6);height:3px;background:var(--gold-bright);animation:burn 1s ease-in-out infinite}
+@keyframes burn{0%,100%{opacity:.7}50%{opacity:1}}
+section{margin-bottom:var(--s12)}
+ol{margin:0 0 var(--s4);padding:0;list-style:none;counter-reset:n;max-width:62ch}
+ol li{counter-increment:n;display:grid;grid-template-columns:var(--s8) 1fr;padding:var(--s2) 0;border-top:1px solid var(--hairline)}
+ol li::before{content:counter(n,decimal-leading-zero);color:var(--gold);font-family:var(--mono);font-size:var(--t-xs);padding-top:3px}
+dl{margin:0}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0 0 var(--s4);padding:0;border:1px solid var(--hairline);max-width:28rem}
+.keys li{padding:var(--s3) var(--s4);border-right:1px solid var(--hairline);background:var(--track);text-align:center}
+.keys li:last-child{border-right:0}
+code,.mono{font-family:var(--mono);font-size:0.875em}
+kbd{font-family:var(--mono);font-size:var(--t-s);color:var(--gold-bright)}
+.ember{color:var(--ember)}
+aside{padding-top:var(--s2)}
+.req{width:100%;border-collapse:collapse;margin-bottom:var(--s8)}
+.req th,.req td{text-align:left;font-weight:400;padding:var(--s2) 0;border-top:1px solid var(--hairline);vertical-align:top;font-size:var(--t-s)}
+.req th{color:var(--ash);padding-right:var(--s4);width:42%}
+.files{list-style:none;margin:0;padding:0}
+.files li{border-top:1px solid var(--hairline)}
+.files a{display:flex;align-items:center;min-height:44px;font-size:var(--t-s)}
+.sum{grid-column:1/-1;border-top:1px solid var(--hairline);padding-top:var(--s6)}
+.sum-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s12)}
+.hash{display:block;font-family:var(--mono);font-size:var(--t-s);line-height:1.6;background:var(--track);border:1px solid var(--hairline);padding:var(--s4);overflow-wrap:anywhere;word-break:break-all;user-select:all;color:var(--bone)}
+.copy{display:none;margin-top:var(--s3);min-height:44px;padding:0 var(--s4);background:transparent;color:var(--gold-bright);border:1px solid var(--gold);font:inherit;font-size:var(--t-s);cursor:pointer}
+.js .copy{display:inline-block}
+.copy:hover{background:var(--track);color:var(--bone)}
+.copy:active{background:var(--hairline)}
+pre{margin:0 0 var(--s3);padding:var(--s2) var(--s3);border-left:1px solid var(--hairline);font-family:var(--mono);font-size:var(--t-xs);overflow-wrap:anywhere;white-space:pre-wrap;color:var(--ash)}
+footer{margin-top:var(--s12);padding-top:var(--s4);border-top:1px solid var(--hairline);color:var(--ash);font-size:var(--t-xs)}
+@media (max-width:52rem){
+  .grid,.sum-row{grid-template-columns:minmax(0,1fr);gap:var(--s8)}
+  .keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys li:nth-child(2n){border-right:0}.keys li:nth-child(-n+2){border-bottom:1px solid var(--hairline)}
+  h1{font-size:2rem}
+  .panel{padding-left:var(--s4)}
+  .lede{font-size:var(--t-m)}
+  .btn{display:flex;justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.wick::after{animation:none;opacity:1}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="home" href="./"><img src="favicon.svg" alt="" width="16" height="16"><span class="caps">Pumpkin Suite</span></a>
+  <span class="caps">Fabric mod &middot; version 0.1.0</span>
+</header>
+
+<main class="grid">
+  <div class="panel">
+    <h1>Pumpkin Suite Companion</h1>
+    <p class="lede">Four hotkeys and a small HUD for the Pumpkin Suite server, as a Fabric mod for Minecraft 26.4.</p>
+
+    <a class="btn" href="pumpkinsuite-companion-0.1.0.jar" download>Download pumpkinsuite-companion-0.1.0.jar</a>
+    <p class="meta">42 KB &middot; released 2026-12-19 &middot; MIT license</p>
+    <div class="wick" aria-hidden="true"></div>
+
+    <section aria-labelledby="install">
+      <h2 id="install">Install</h2>
+      <ol>
+        <li><span>Install Fabric Loader for 26.4 with the <a href="https://fabricmc.net/use/installer/">Fabric installer</a>.</span></li>
+        <li><span>Download <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> for 26.4.</span></li>
+        <li><span>Put both jars in <code>.minecraft/mods</code>.</span></li>
+        <li><span>Start the Fabric 26.4 profile.</span></li>
+      </ol>
+      <p>Longer steps and troubleshooting: <a href="INSTALL.md">INSTALL.md</a>.</p>
+    </section>
+
+    <section aria-labelledby="keys">
+      <h2 id="keys">Hotkeys</h2>
+      <p>Four keys, one for each command:</p>
+      <ul class="keys"><li><kbd>/dev</kbd></li><li><kbd>/pet</kbd></li><li><kbd>/forge</kbd></li><li><kbd>/boss</kbd></li></ul>
+      <p>All four start unbound. Set them under Options &gt; Controls &gt; Key Binds &gt; Pumpkin Suite. They work on any server.</p>
+    </section>
+
+    <section aria-labelledby="hud">
+      <h2 id="hud">HUD</h2>
+      <p>A plate in the top-left corner. It shows the countdown to the next world boss. Over the last five minutes a wick burns down beside it, and in the last 60 seconds the digits turn <span class="ember">ember</span>. Below it, a skill XP bar flashes gold when you gain XP.</p>
+      <p>Press <kbd>H</kbd> to hide or show it. Set <code>hudEnabled=false</code> in <code>config/pumpkinsuite-companion.json</code> and the mod sends and draws nothing.</p>
+      <p>On other servers the HUD stays hidden; the hotkeys still work.</p>
+    </section>
+  </div>
+
+  <aside>
+    <h2>Requires</h2>
+    <table class="req">
+      <tr><th scope="row">Minecraft</th><td>26.4 Java Edition</td></tr>
+      <tr><th scope="row">Fabric Loader</th><td>0.20.1 or newer</td></tr>
+      <tr><th scope="row">Fabric API</th><td>0.169.4+26.4 or newer (<a href="https://modrinth.com/mod/fabric-api">Modrinth</a>)</td></tr>
+      <tr><th scope="row">Java</th><td>25, which comes with the launcher</td></tr>
+    </table>
+    <h2>Files</h2>
+    <ul class="files">
+      <li><a href="INSTALL.md">INSTALL.md</a></li>
+      <li><a href="CHANGELOG.md">CHANGELOG.md</a></li>
+      <li><a href="SHA256SUMS">SHA256SUMS</a></li>
+      <li><a href="LICENSE">LICENSE (MIT)</a></li>
+    </ul>
+  </aside>
+
+  <section class="sum" aria-labelledby="sha">
+    <div class="sum-row">
+      <div>
+        <h2 id="sha">SHA-256</h2>
+        <p>Compare this with your download before you run it.</p>
+      </div>
+      <div>
+        <code class="hash" id="hash">5c032ab3bcbc4f2fd277cbdc3fbdc00d5b6ccef578ee841a60c1cdeec39db3be</code>
+        <button class="copy" type="button" id="copy">Copy checksum</button>
+        <p class="meta">Windows, in PowerShell:</p>
+        <pre>Get-FileHash pumpkinsuite-companion-0.1.0.jar -Algorithm SHA256</pre>
+        <p class="meta">macOS or Linux:</p>
+        <pre>shasum -a 256 pumpkinsuite-companion-0.1.0.jar</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Pumpkin Suite Companion 0.1.0 &middot; MIT license &middot; no cookies, no trackers</footer>
+</div>
+<script>
+document.documentElement.classList.add("js");
+document.getElementById("copy").addEventListener("click",function(e){
+  var b=e.currentTarget,t=document.getElementById("hash").textContent.trim();
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent="Copied";});}
+});
+</script>
+</body>
+</html>
