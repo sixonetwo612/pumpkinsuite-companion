@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1 - 2026-12-19
+
+### Changed
+
+- New look for the HUD: a deep red plate with a brass level tab. The tab lights up brass for a moment when you level up.
+- The XP bar is thicker, with a brass frame, and its leading edge is dithered so you can see it move.
+- The boss countdown bar is thicker too, with a brass frame and posts at both ends.
+- Very high levels fit in the tab (level 1,000,000 shows as 1.0M).
+- On Pumpkin Suite servers, the skill XP bar that used to sit at the top of the screen ("Mining 12  +60 XP") now lives inside the HUD plate. When you gain skill XP, a row slides open under your level: the skill and its level, a "+60 XP" that pops, and a small bar that fills up. It closes smoothly a few seconds after your last gain. Other boss bars (the Wither, the Ender Dragon, world bosses) look and sit as before, and so does everything on other servers. To get the old green bar back, set restyleMmoBar to false in config/pumpkinsuite-companion.json.
+- Text colours were checked for readability on bright and dark backgrounds.
+
 ## 0.1.0 - 2026-12-19
 
 ### Added

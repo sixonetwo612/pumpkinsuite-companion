@@ -1,4 +1,4 @@
-# Pumpkin Suite Companion 0.1.0: install
+# Pumpkin Suite Companion 0.1.1: install
 
 ## What you need
 
@@ -6,7 +6,7 @@
 - Fabric Loader 0.20.1 or newer
 - Fabric API 0.169.4+26.4
 - Java 25 (the launcher brings it)
-- The file `pumpkinsuite-companion-0.1.0.jar` from the download page
+- The file `pumpkinsuite-companion-0.1.1.jar` from the download page
 
 ## Install with the official Minecraft Launcher
 
@@ -28,7 +28,7 @@ Options > Controls > Key Binds shows a 'Pumpkin Suite' section with 4 keys and t
 
 ## Check the download
 
-The page lists a SHA-256. Windows PowerShell: `Get-FileHash .\pumpkinsuite-companion-0.1.0.jar`; macOS/Linux: `shasum -a 256 pumpkinsuite-companion-0.1.0.jar`. The value must match.
+The page lists a SHA-256. Windows PowerShell: `Get-FileHash .\pumpkinsuite-companion-0.1.1.jar`; macOS/Linux: `shasum -a 256 pumpkinsuite-companion-0.1.1.jar`. The value must match.
 
 ## Settings
 
