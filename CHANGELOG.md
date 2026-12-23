@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 - 2026-12-23
+
+### Added
+
+- Press V to inspect your weapon (first one: Velm, whose chain swings along). Velm has three moves and plays one at random. Anything you do stops it at once. Rebind it in Controls, or set inspectEnabled to false in config/pumpkinsuite-companion.json.
+- Your watch and bracelet show on your own arms in first person, in the metal you wear. Hold V with an empty hand to lift both wrists and look at them. Needs the server's resource pack.
+- Optional key "Toss items to the other hand" (not set by default, set it in Controls): switches your main hand, and what you hold flies over to the other hand. With something in both hands, the two items cross in the air.
+- A drawn bow now points where you aim.
+
 ## 0.1.1 - 2026-12-19
 
 ### Changed
